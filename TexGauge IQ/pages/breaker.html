@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TexGauge - Breaker</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Sidebar">☰</button>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="../index.html" class="logo">TexGauge</a>
+      <nav>
+        <a href="carding.html">⚙️ Carding</a>
+        <a href="comber.html">🔩 Comber</a>
+        <a href="breaker.html" class="active">🔧 Breaker Draw Frame</a>
+        <a href="finisher.html">🛠️ Finisher Draw Frame</a>
+        <a href="simplex.html">🧵 Simplex</a>
+        <a href="../index.html">📊 Dashboard</a>
+      </nav>
+      <button id="themeToggle">🌙 Dark Mode</button>
+    </aside>
+
+    <main>
+      <header class="page-header">
+        <div>
+          <h1>🔧 Breaker Draw Frame - Data Entry</h1>
+          
+        </div>
+      </header>
+
+
+      <section class="card entry-card">
+        <h3 style="margin-bottom:12px;">📋 Basic Information</h3>
+        <div class="form-grid">
+          <label>📅 Date<input id="date" type="date"></label>
+          <label>⏰ Shift
+            </select>
+            <select id="shift">
+              <option value="Day"> A (5AM - 1PM)</option>
+              <option value="Night">B (1PM - 10PM)</option>
+               <option value="Night">C (10PM - 5AM)</option>
+            </select>
+          </label>
+          <label>🔢 Machine Number
+            <select id="machine">
+              <option value="B1">B1</option><option value="B2">B2</option><option value="B3">B3</option>
+              <option value="B4">B4</option><option value="B5">B5</option><option value="B6">B6</option>
+              <option value="B7">B7</option><option value="B8">B8</option><option value="B9">B9</option>
+              <option value="B10">B10</option><option value="B11">B11</option><option value="B12">B12</option>
+              <option value="B13">B13</option><option value="B14">B14</option><option value="B15">B15</option>
+              <option value="B16">B16</option><option value="B17">B17</option><option value="B18">B18</option>
+              <option value="B19">B19</option><option value="B20">B20</option>
+            </select>
+          </label>
+          <label>👤 Operator Name<input id="operator" type="text" placeholder="e.g. Muhammad Ali"></label>
+          <label>🔢 No of Samples
+            <select id="noOfSamples">
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10" selected>10</option>
+            </select>
+          </label>
+          <label>📏 Length Unit
+            <select id="lengthUnit">
+              <option value="yard">Yard</option>
+              <option value="meter">Meter</option>
+            </select>
+          </label>
+          <label id="yardLabel">📏 Length of Sample (Yards)
+            <select id="sampleLength">
+              <option value="1">1 Yard</option>
+              <option value="2">2 Yards</option>
+              <option value="3">3 Yards</option>
+              <option value="4">4 Yards</option>
+              <option value="5">5 Yards</option>
+              <option value="6" selected>6 Yards</option>
+              <option value="7">7 Yard</option>
+              <option value="8">8 Yards</option>
+              <option value="9">9 Yards</option>
+              <option value="10">10 Yards</option>
+            </select>
+          </label>
+          <label id="meterLabel" style="display:none;">📏 Length of Sample (Meters)
+            <select id="sampleLengthMeter">
+              <option value="0.5">0.5 Meters</option>
+              <option value="1">1 Meter</option>
+              <option value="2">2 Meters</option>
+              <option value="3">3 Meters</option>
+              <option value="5">5 Meters</option>
+              <option value="10">10 Meters</option>
+              <option value="20">20 Meters</option>
+              <option value="50">50 Meters</option>
+              <option value="100">100 Meters</option>
+            </select>
+          </label>
+          <label>Yard → Meter<span id="lengthDisplay" style="font-weight:600;color:var(--text-primary);padding:9px 0;">6 yd / 5.4864 m</span></label>
+          <label>Meter → Yard<span id="lengthDisplayMeter" style="font-weight:600;color:var(--text-primary);padding:9px 0;">5.4864 m / 6.0000 yd</span></label>
+         
+          <label>🎯 Target Wt (g)<input id="maxWeight" type="number" step="0.01" placeholder="100"></label>
+          <label>G% Min<input id="gMin" type="number" step="0.1" placeholder="78.5" value="78.5"></label>
+          <label>G% Max<input id="gMax" type="number" step="0.1" placeholder="81.5" value="81.5"></label>
+        </div>
+
+        <h3 style="margin-top:20px; margin-bottom:12px;">⚖️ Sample Weights <span style="font-weight:400; color:var(--text-muted); font-size:0.85rem;">(Enter at least 2 - leave others empty if not needed)</span></h3>
+        <div class="form-grid sample-grid">
+          <label>Sample 1<input id="s1" type="number" step="0.01" placeholder="0.00"></label>
+          <label>Sample 2<input id="s2" type="number" step="0.01" placeholder="0.00"></label>
+          <label>Sample 3<input id="s3" type="number" step="0.01" placeholder="0.00"></label>
+          <label>Sample 4<input id="s4" type="number" step="0.01" placeholder="0.00"></label>
+          <label>Sample 5<input id="s5" type="number" step="0.01" placeholder="0.00"></label>
+          <label>Sample 6<input id="s6" type="number" step="0.01" placeholder="0.00"></label>
+          <label>Sample 7<input id="s7" type="number" step="0.01" placeholder="0.00"></label>
+          <label>Sample 8<input id="s8" type="number" step="0.01" placeholder="0.00"></label>
+          <label>Sample 9<input id="s9" type="number" step="0.01" placeholder="0.00"></label>
+          <label>Sample 10<input id="s10" type="number" step="0.01" placeholder="0.00"></label>
+        </div>
+
+        <!-- Calculation Results -->
+        <div class="calc-row">
+          <div>📐 <strong>Mean:</strong> <span id="avgWeight">0.00</span> <small>(2 dec)</small></div>
+          <div>📉 <strong>SD (Sample):</strong> <span id="sdValue">0.000</span> <small>(3 dec)</small></div>
+          <div>📈 <strong>CV%:</strong> <span id="cvValue">0.00</span> <small>(2 dec)</small></div>
+          <div>📊 <strong>G/Y%:</strong> <span id="gValue">0.00</span> <small>(2 dec)</small></div>
+        </div>
+
+        <!-- Status Message -->
+        <div id="statusMessage" class="status-message">ℹ️ Enter sample values to see results</div>
+
+        <!-- Action Buttons -->
+        <div class="action-row">
+          <button id="saveBtn" class="primary" disabled>💾 Save Record</button>
+          <button id="scaleBtn" class="secondary">📡 Connect Scale</button>
+          <button class="secondary" onclick="generateDepartmentPDF('Breaker')">📄 Download PDF Report</button>
+          <button class="secondary" onclick="printDepartmentReport('Breaker')">🖨️ Print Report</button>
+          <button type="button" class="secondary" onclick="clearAllInputs()">🔄 Clear Form</button>
+          <button type="button" class="secondary" onclick="clearAllRecords()" style="background:var(--danger-light);color:var(--danger);border-color:var(--danger);">🗑 Clear All Records</button>
+        </div>
+      </section>
+
+      <!-- Report Table -->
+      <section class="card report-card">
+        <h2>📋 Breaker Report</h2>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px;">
+          Search, filter by date/shift/machine, or click column headers to sort.
+        </p>
+        <div class="filters-row">
+          <input id="searchText" type="search" placeholder="🔍 Search by operator, machine...">
+          <input id="filterDate" type="date" title="Filter by date">
+          <select id="filterShift" title="Filter by shift"> 
+              <option value="Day"> A (5AM - 1PM)</option>
+              <option value="Night">B (1PM - 10PM)</option>
+               <option value="Night">C (10PM - 5AM)</option>
+          </select>
+          <select id="filterMachine" title="Filter by machine">
+            <option value="">All Machines</option>
+            <option>B1</option><option>B2</option><option>B3</option><option>B4</option><option>B5</option>
+            <option>B6</option><option>B7</option><option>B8</option><option>B9</option><option>B10</option>
+            <option>B11</option><option>B12</option><option>B13</option><option>B14</option><option>B15</option>
+            <option>B16</option><option>B17</option><option>B18</option><option>B19</option><option>B20</option>
+          </select>
+        </div>
+        <!-- Report Period Filters -->
+        <div class="filters-row" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--border-color);">
+          <span style="font-weight:600;font-size:0.82rem;color:var(--text-muted);">📊 REPORT PERIOD:</span>
+          <select id="reportPeriod" title="Select report period">
+            <option value="all">All Records</option>
+            <option value="daily">Daily</option>
+            <option value="shift">Shift-wise</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+          <input id="periodDate" type="date" title="Select date for period" style="display:none;">
+          <input id="periodWeekStart" type="date" title="Week starting" style="display:none;">
+          <button class="secondary" onclick="generateFilteredPDF('Breaker')" style="background:var(--accent);color:white;">📄 Generate Period Report</button>
+          <button class="secondary" onclick="printFilteredReport('Breaker')">🖨️ Print Period Report</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="reportTable">
+            <thead>
+              <tr>
+                <th onclick="sortTable(0)">📅 Date</th>
+                <th onclick="sortTable(1)">⏰ Shift</th>
+                <th onclick="sortTable(2)">🔢 Machine</th>
+                <th>👤 Operator</th>
+                <th>⚖️ Samples</th>
+                <th onclick="sortTable(5)">📐 Average</th>
+                <th>📉 Std Dev</th>
+                <th onclick="sortTable(7)">📈 CV%</th>
+                <th onclick="sortTable(8)">📊 G%</th>
+                <th>✅ Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/calculations.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/alertSystem.js"></script>
+  <script src="../js/smartScale.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/excelExport.js"></script>
+  <script src="../js/reports.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const periodSelect = document.getElementById('reportPeriod');
+      if (periodSelect) {
+        periodSelect.addEventListener('change', function() {
+          const periodDate = document.getElementById('periodDate');
+          const periodWeek = document.getElementById('periodWeekStart');
+          const val = this.value;
+          periodDate.style.display = (val === 'daily' || val === 'shift' || val === 'monthly') ? '' : 'none';
+          periodWeek.style.display = (val === 'weekly') ? '' : 'none';
+          if (val === 'daily' || val === 'shift') periodDate.type = 'date';
+          if (val === 'monthly') periodDate.type = 'month';
+        });
+      }
+      
+      // Length unit selector handler
+      const lengthUnit = document.getElementById('lengthUnit');
+      if (lengthUnit) {
+        lengthUnit.addEventListener('change', function() {
+          const yardLabel = document.getElementById('yardLabel');
+          const meterLabel = document.getElementById('meterLabel');
+          const val = this.value;
+          if (val === 'yard') {
+            yardLabel.style.display = '';
+            meterLabel.style.display = 'none';
+          } else {
+            yardLabel.style.display = 'none';
+            meterLabel.style.display = '';
+          }
+          updateLengthDisplay();
+        });
+      }
+    });
+    initAuth();
+    initializeDepartmentPage('Breaker');
+  </script>
+</body>
+</html>
