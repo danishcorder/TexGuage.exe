@@ -1,0 +1,16 @@
+2026-07-04 08:47:35 | INFO     | serial_service | SerialScaleService initialized
+2026-07-04 08:47:35 | WARNING  | serial_service | Unrecognized parity value 'invalid', defaulting to 'N' (no parity)
+2026-07-04 08:47:35 | INFO     | serial_service | SerialScaleService initialized
+2026-07-04 08:47:35 | INFO     | serial_service | SerialScaleService initialized
+2026-07-04 08:47:50 | INFO     | serial_service | SerialScaleService initialized
+2026-07-04 08:47:50 | WARNING  | serial_service | Unrecognized parity value 'invalid', defaulting to 'N' (no parity)
+2026-07-04 08:47:50 | INFO     | serial_service | SerialScaleService initialized
+2026-07-04 08:47:50 | INFO     | serial_service | SerialScaleService initialized
+2026-07-04 09:01:16 | INFO     | serial_service | SerialScaleService initialized
+2026-07-04 09:01:16 | WARNING  | serial_service | Unrecognized parity value 'invalid', defaulting to 'N' (no parity)
+2026-07-04 09:01:16 | INFO     | serial_service | SerialScaleService initialized
+2026-07-04 09:01:16 | INFO     | serial_service | SerialScaleService initialized
+2026-07-04 09:14:45 | INFO     | serial_service | SerialScaleService initialized
+2026-07-04 09:14:45 | WARNING  | serial_service | Unrecognized parity value 'invalid', defaulting to 'N' (no parity)
+2026-07-04 09:14:45 | INFO     | serial_service | SerialScaleService initialized
+2026-07-04 09:14:45 | INFO     | serial_service | SerialScaleService initialized

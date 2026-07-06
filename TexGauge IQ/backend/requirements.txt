@@ -1,9 +1,0 @@
-# TexGauge IQ - Python Dependencies
-# Python 3.8.x (32-bit) compatible versions for Windows 7 support
-fastapi==0.78.0
-uvicorn[standard]==0.17.6
-pyserial==3.5
-pydantic==1.9.2
-python-multipart==0.0.5
-websockets==10.4
-python-dotenv==0.21.1
